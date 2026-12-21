@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Friday Deploy</title>
+    <link rel="stylesheet" href="game.css" />
+    <style>
+      body { max-width: 960px; margin: 2rem auto; padding: 0 1rem; background: #f7f4f8; }
+    </style>
+  </head>
+  <body>
+    <main id="game"></main>
+    <script type="module">
+      import { mount } from './dist/main.js';
+      // Open index.html?lang=sr for Serbian.
+      const lang = new URLSearchParams(location.search).get('lang') === 'sr' ? 'sr' : 'en';
+      document.documentElement.lang = lang;
+      mount(document.getElementById('game'), lang);
+    </script>
+  </body>
+</html>

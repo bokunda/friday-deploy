@@ -1,0 +1,119 @@
+/* Styles of the game. Every class starts with "fd" so it cannot clash with the page around it. */
+.fd {
+  color: #fff;
+  background: #1a0021;
+  border-radius: 14px;
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+.fd-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1rem;
+}
+.fd-stat {
+  min-width: 3.5rem;
+}
+.fd-stat span {
+  display: block;
+  font-size: 0.75rem;
+  color: #b9a9c0;
+}
+.fd-stat strong {
+  font-variant-numeric: tabular-nums;
+}
+.fd-rollback,
+.fd-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: #1a0021;
+  background: #f3615a;
+}
+.fd-rollback {
+  margin-left: auto;
+  background: #fff;
+}
+.fd-rollback:disabled,
+.fd-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.fd :focus-visible {
+  outline: 3px solid #ffb020;
+  outline-offset: 2px;
+}
+.fd-stage {
+  position: relative;
+  display: grid;
+}
+.fd-stage > * {
+  grid-area: 1 / 1;
+}
+.fd-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(340px, 50vw, 440px);
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+.fd-canvas:focus-visible {
+  outline-offset: -3px;
+}
+.fd-overlay {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  text-align: center;
+  background: rgb(26 0 33 / 0.9);
+}
+.fd-overlay[hidden] {
+  display: none;
+}
+.fd-message p {
+  margin: 0;
+  max-width: 34rem;
+}
+.fd-message .fd-title {
+  margin: 0 auto 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.fd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.25rem;
+  max-width: 40rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.fd-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+.fd-legend canvas {
+  width: 36px;
+  height: 36px;
+}
+.fd-controls {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: #b9a9c0;
+}
