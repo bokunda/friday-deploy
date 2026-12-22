@@ -117,3 +117,52 @@
   font-size: 0.875rem;
   color: #b9a9c0;
 }
+
+/* Difficulty selection */
+.fd-start-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.fd-difficulty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fd-difficulty-label {
+  margin: 0;
+  font-weight: 700;
+}
+
+.fd-difficulty-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.fd-difficulty-button {
+  border: 2px solid #b9a9c0;
+  border-radius: 999px;
+  padding: 0.5rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+
+.fd-difficulty-button[aria-pressed="true"] {
+  color: #1a0021;
+  background: #ffb020;
+  border-color: #ffb020;
+}
+
+.fd-difficulty-button:hover {
+  border-color: #ffb020;
+}
