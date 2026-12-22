@@ -1,10 +1,13 @@
-// Game rules. No canvas and no DOM in this file, so every rule can be tested with plain Node.
+
+ // Game rules. No canvas and no DOM in this file, so every rule can be tested with plain Node.
 
 export const LANES = 4;
 export const START_UPTIME = 3;
 export const MAX_ROLLBACKS = 2;
 /** Items handled (shipped or fixed) before the next release starts. */
 export const ITEMS_PER_RELEASE = 12;
+
+export type Difficulty = 'easy' | 'normal' | 'hard';
 
 export type Kind = 'feature' | 'bug' | 'race' | 'heisenbug' | 'legacy';
 
@@ -46,6 +49,7 @@ export type GameEvent =
   | { type: 'release' | 'rollback' | 'over' };
 
 export interface Game {
+  difficulty: Difficulty;
   over: boolean;
   items: Item[];
   score: number;
@@ -60,8 +64,9 @@ export interface Game {
   events: GameEvent[];
 }
 
-export function createGame(): Game {
+export function createGame(difficulty: Difficulty = 'normal'): Game {
   return {
+    difficulty,
     over: false,
     items: [],
     score: 0,
@@ -79,10 +84,18 @@ export function createGame(): Game {
 export const isBug = (kind: Kind): boolean => kind !== 'feature';
 
 /** Part of the pipeline that a normal item crosses in one second. */
-export const speedFor = (release: number): number => Math.min(0.13 * 1.1 ** (release - 1), 0.6);
+export const speedFor = (release: number, difficulty: Difficulty = 'normal'): number => {
+  const normalSpeed = Math.min(0.13 * 1.1 ** (release - 1), 0.6);
+  const factor = difficulty === 'easy' ? 0.8 : difficulty === 'hard' ? 1.2 : 1;
+  return normalSpeed * factor;
+};
 
 /** Seconds between two new items. */
-export const spawnDelayFor = (release: number): number => Math.max(1.3 * 0.9 ** (release - 1), 0.28);
+export const spawnDelayFor = (release: number, difficulty: Difficulty = 'normal'): number => {
+  const normalDelay = Math.max(1.3 * 0.9 ** (release - 1), 0.28);
+  const factor = difficulty === 'easy' ? 1.25 : difficulty === 'hard' ? 0.8 : 1;
+  return normalDelay * factor;
+};
 
 /** Points are multiplied by 2 after 5 fixes in a row, by 3 after 10, and so on up to 5. */
 export const multiplierFor = (streak: number): number => Math.min(1 + Math.floor(streak / 5), 5);
@@ -124,7 +137,7 @@ function countHandled(game: Game, amount = 1): void {
 export function update(game: Game, dt: number, random: () => number = Math.random): void {
   if (game.over) return;
 
-  const speed = speedFor(game.release);
+  const speed = speedFor(game.release, game.difficulty);
   for (const item of game.items) {
     item.x += speed * KINDS[item.kind].speed * dt;
     item.age += dt;
@@ -153,7 +166,7 @@ export function update(game: Game, dt: number, random: () => number = Math.rando
   game.spawnIn -= dt;
   if (game.spawnIn <= 0) {
     spawn(game, random);
-    game.spawnIn = spawnDelayFor(game.release);
+    game.spawnIn = spawnDelayFor(game.release, game.difficulty);
   }
 }
 

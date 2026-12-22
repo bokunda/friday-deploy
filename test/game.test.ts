@@ -1,10 +1,11 @@
+
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   ITEMS_PER_RELEASE, KINDS, LANES, MAX_ROLLBACKS, START_UPTIME,
   createGame, firstInLane, hitItem, multiplierFor, pickKind, rollback, spawnDelayFor, speedFor, update,
 } from '../src/game.ts';
-import type { Game, Kind } from '../src/game.ts';
+import type { Difficulty, Game, Kind } from '../src/game.ts';
 import { strings } from '../src/i18n.ts';
 
 /** Puts an item straight into the pipeline and returns its id. */
@@ -123,5 +124,56 @@ test('every language has the same texts', () => {
   const keys = Object.keys(strings.en).sort();
   for (const [lang, texts] of Object.entries(strings)) {
     assert.deepEqual(Object.keys(texts).sort(), keys, lang);
+  }
+});
+
+// --- Difficulty tests ---
+
+test('a new game defaults to normal difficulty', () => {
+  const game = createGame();
+  assert.equal(game.difficulty, 'normal');
+});
+
+test('a game stores the selected difficulty', () => {
+  const difficulties: Difficulty[] = ['easy', 'normal', 'hard'];
+
+  for (const difficulty of difficulties) {
+    assert.equal(createGame(difficulty).difficulty, difficulty);
+  }
+});
+
+test('easy mode has slower items than normal mode', () => {
+  for (const release of [1, 2, 5, 10]) {
+    assert.ok(speedFor(release, 'easy') < speedFor(release, 'normal'));
+  }
+});
+
+test('hard mode has faster items than normal mode', () => {
+  for (const release of [1, 2, 5, 10]) {
+    assert.ok(speedFor(release, 'hard') > speedFor(release, 'normal'));
+  }
+});
+
+test('easy mode has longer spawn intervals than normal mode', () => {
+  for (const release of [1, 2, 5, 10]) {
+    assert.ok(spawnDelayFor(release, 'easy') > spawnDelayFor(release, 'normal'));
+  }
+});
+
+test('hard mode has shorter spawn intervals than normal mode', () => {
+  for (const release of [1, 2, 5, 10]) {
+    assert.ok(spawnDelayFor(release, 'hard') < spawnDelayFor(release, 'normal'));
+  }
+});
+
+test('normal difficulty preserves the original speed and spawn calculations', () => {
+  for (const release of [1, 2, 5, 10, 20]) {
+    const originalSpeed = Math.min(0.13 * 1.1 ** (release - 1), 0.6);
+    const originalDelay = Math.max(1.3 * 0.9 ** (release - 1), 0.28);
+
+    assert.equal(speedFor(release, 'normal'), originalSpeed);
+    assert.equal(spawnDelayFor(release, 'normal'), originalDelay);
+    assert.equal(speedFor(release), originalSpeed);
+    assert.equal(spawnDelayFor(release), originalDelay);
   }
 });

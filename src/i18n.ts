@@ -1,3 +1,4 @@
+
 // All texts of the game. To add a language, copy `en`, translate it and add it to `strings`.
 
 const en = {
@@ -11,6 +12,10 @@ const en = {
   controls: 'Click or tap a bug. On a keyboard: 1–4 hit the first item in a lane, Space is rollback, P is pause.',
   start: 'Start the deploy',
   again: 'Deploy again',
+  difficulty: 'Choose difficulty',
+  easy: 'Easy',
+  normal: 'Normal',
+  hard: 'Hard',
   paused: 'Paused',
   resume: 'Continue',
   score: 'Score',
@@ -39,6 +44,10 @@ const sr: Strings = {
   controls: 'Klikni ili dodirni bag. Na tastaturi: 1–4 gađa prvi paket u traci, razmak je rollback, P je pauza.',
   start: 'Pokreni deploy',
   again: 'Deploy ponovo',
+  difficulty: 'Choose difficulty',
+  easy: 'Easy',
+  normal: 'Normal',
+  hard: 'Hard',
   paused: 'Pauza',
   resume: 'Nastavi',
   score: 'Poeni',
